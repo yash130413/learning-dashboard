@@ -33,26 +33,27 @@ export default function Sidebar() {
         animate={{
           width: isCollapsed ? '80px' : '240px',
         }}
-        className="hidden lg:flex flex-col bg-[#111111] border-r border-[#2a2a2a] h-screen sticky top-0 transition-all duration-300"
+        className="hidden lg:flex flex-col bg-gradient-to-b from-[#111111] to-[#0a0a0a] border-r border-[#2a2a2a] h-screen sticky top-0 transition-all duration-300 backdrop-blur-xl"
       >
         {/* Logo & Collapse Button */}
-        <div className="p-6 flex items-center justify-between border-b border-[#2a2a2a]">
+        <div className="p-6 flex items-center justify-between border-b border-[#2a2a2a] relative">
+          <div className="absolute inset-0 bg-gradient-to-r from-[#8b5cf6]/5 to-[#3b82f6]/5" />
           {!isCollapsed && (
             <motion.h2
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="text-xl font-bold bg-gradient-to-r from-[#8b5cf6] to-[#3b82f6] bg-clip-text text-transparent"
+              className="text-xl font-bold bg-gradient-to-r from-[#8b5cf6] via-[#3b82f6] to-[#10b981] bg-clip-text text-transparent relative z-10"
             >
               Learn
             </motion.h2>
           )}
           <button
             onClick={() => setIsCollapsed(!isCollapsed)}
-            className="p-2 hover:bg-[#1a1a1a] rounded-lg transition-colors"
+            className="p-2 hover:bg-[#8b5cf6]/20 rounded-lg transition-colors relative z-10 border border-transparent hover:border-[#8b5cf6]/30"
             aria-label="Toggle sidebar"
           >
-            <Menu size={20} />
+            <Menu size={20} className="text-gray-400 hover:text-[#8b5cf6] transition-colors" />
           </button>
         </div>
 
@@ -73,7 +74,7 @@ export default function Sidebar() {
                 {isActive && (
                   <motion.div
                     layoutId="activeNav"
-                    className="absolute inset-0 bg-[#8b5cf6]/20 rounded-lg border border-[#8b5cf6]/30"
+                    className="absolute inset-0 bg-gradient-to-r from-[#8b5cf6]/20 to-[#3b82f6]/20 rounded-lg border border-[#8b5cf6]/40 shadow-lg shadow-[#8b5cf6]/20"
                     transition={{ type: "spring", stiffness: 300, damping: 20 }}
                   />
                 )}
@@ -108,7 +109,7 @@ export default function Sidebar() {
               animate={{ x: 0 }}
               exit={{ x: -300 }}
               transition={{ type: "spring", stiffness: 300, damping: 30 }}
-              className="lg:hidden fixed left-0 top-0 bottom-0 w-64 bg-[#111111] border-r border-[#2a2a2a] z-50 flex flex-col"
+              className="lg:hidden fixed left-0 top-0 bottom-0 w-64 bg-gradient-to-b from-[#111111] to-[#0a0a0a] border-r border-[#2a2a2a] z-50 flex flex-col backdrop-blur-xl"
             >
               <div className="p-6 border-b border-[#2a2a2a]">
                 <h2 className="text-xl font-bold bg-gradient-to-r from-[#8b5cf6] to-[#3b82f6] bg-clip-text text-transparent">

@@ -42,9 +42,15 @@ export default function ActivityTile() {
   return (
     <motion.section
       variants={cardVariants}
-      className="bg-[#1a1a1a] rounded-2xl p-6 border border-[#2a2a2a] grain-texture relative"
+      className="bg-gradient-to-br from-[#1a1a1a] to-[#111111] rounded-2xl p-6 border border-[#2a2a2a] grain-texture relative overflow-hidden"
     >
-      <h3 className="text-lg font-semibold mb-4">Activity</h3>
+      {/* Background Glow */}
+      <div className="absolute top-0 right-0 w-32 h-32 bg-[#10b981]/20 rounded-full blur-3xl" />
+      
+      <div className="flex items-center justify-between mb-4">
+        <h3 className="text-lg font-semibold">Activity</h3>
+        <span className="text-xs text-gray-500 bg-[#10b981]/10 px-2 py-1 rounded-md">Last 35 days</span>
+      </div>
 
       {/* Contribution Graph */}
       <div className="space-y-2">
@@ -62,7 +68,7 @@ export default function ActivityTile() {
               }}
               onMouseEnter={() => setHoveredSquare({ date: item.date, count: item.count })}
               onMouseLeave={() => setHoveredSquare(null)}
-              className={`aspect-square rounded-sm cursor-pointer ${getIntensityColor(item.count)} hover:ring-2 hover:ring-[#10b981]/50 transition-all`}
+              className={`aspect-square rounded-sm cursor-pointer ${getIntensityColor(item.count)} hover:ring-2 hover:ring-[#10b981] transition-all border border-[#2a2a2a]/50`}
               whileHover={{ scale: 1.2 }}
             />
           ))}
@@ -87,10 +93,10 @@ export default function ActivityTile() {
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mt-4 p-3 bg-[#111111] rounded-lg border border-[#2a2a2a] text-sm"
+            className="mt-4 p-3 bg-gradient-to-br from-[#10b981]/20 to-[#10b981]/10 rounded-lg border border-[#10b981]/30 text-sm backdrop-blur-sm"
           >
-            <p className="text-gray-400">{hoveredSquare.date}</p>
-            <p className="text-white font-medium">
+            <p className="text-gray-400 text-xs">{hoveredSquare.date}</p>
+            <p className="text-white font-bold text-lg">
               {hoveredSquare.count} {hoveredSquare.count === 1 ? 'contribution' : 'contributions'}
             </p>
           </motion.div>
